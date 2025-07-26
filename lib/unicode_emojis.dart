@@ -1,8 +1,4 @@
-/// Support for doing something awesome.
-///
-/// More dartdocs go here.
+/// this package contains all unicode emojis, generated from https://emojibase.dev data
 library;
 
-export 'src/unicode_emojis_base.dart';
-
-// TODO: Export any libraries intended for clients of this package.
+export 'src/emoji.dart';
