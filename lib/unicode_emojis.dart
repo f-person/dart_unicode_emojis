@@ -2,3 +2,4 @@
 library;
 
 export 'src/emoji.dart';
+export 'src/unicode_emojis.dart';
