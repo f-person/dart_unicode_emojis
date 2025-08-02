@@ -159,7 +159,7 @@ class Emoji {
 
 /// Represents the highest-level emoji, which _possibly_ has [skinVariations].
 class HighLevelEmoji {
-  const HighLevelEmoji(this.emoji, {required this.skinVariations});
+  const HighLevelEmoji(this.emoji, {required this.skinVariations, this.tags});
 
   final Emoji emoji;
 
@@ -168,6 +168,8 @@ class HighLevelEmoji {
   /// Contains both single-tone variations (keyed by tone) and multi-tone variations
   /// (stored as separate entries with distinct identifiers).
   final List<EmojiSkinToneVariation>? skinVariations;
+
+  final List<String>? tags;
 }
 
 sealed class EmojiSkinToneVariation {

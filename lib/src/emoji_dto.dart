@@ -139,7 +139,6 @@ EmojiSkinTone _mapIntToSkinTone(int dtoValue) {
   };
 }
 
-
 @JsonSerializable()
 class EmojiDto {
   const EmojiDto({
@@ -156,7 +155,8 @@ class EmojiDto {
     this.skins,
   });
 
-  factory EmojiDto.fromJson(Map<String, dynamic> json) => _$EmojiDtoFromJson(json);
+  factory EmojiDto.fromJson(Map<String, dynamic> json) =>
+      _$EmojiDtoFromJson(json);
 
   HighLevelEmoji toEntity() {
     return HighLevelEmoji(
@@ -169,6 +169,7 @@ class EmojiDto {
         version: version,
       ),
       skinVariations: _mapSkinsToEntity(skins),
+      tags: tags,
     );
   }
 
@@ -252,10 +253,7 @@ class EmojiSkinVariationDto {
       );
     } else {
       // Fallback to single tone with default
-      return SingleToneVariation(
-        emojiEntity,
-        tone: EmojiSkinTone.defaultTone,
-      );
+      return SingleToneVariation(emojiEntity, tone: EmojiSkinTone.defaultTone);
     }
   }
 
