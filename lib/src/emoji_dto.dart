@@ -158,7 +158,11 @@ class EmojiDto {
   factory EmojiDto.fromJson(Map<String, dynamic> json) =>
       _$EmojiDtoFromJson(json);
 
-  HighLevelEmoji toEntity() {
+  HighLevelEmoji? toEntity() {
+    if (group == null) {
+      return null; // no group: (the "regional indicator" symbols)
+    }
+
     return HighLevelEmoji(
       Emoji(
         label: label,
@@ -225,6 +229,7 @@ class EmojiSkinVariationDto {
   final int? group;
   final int? subgroup;
   final double version;
+
   @JsonKey(name: 'tone')
   final Object tone; // Can be int or List<int>
 

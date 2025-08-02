@@ -49,7 +49,10 @@ class EmojiDataGenerator {
     final emojis = await fetchData();
 
     print('Processing ${emojis.length} emojis...');
-    final highLevelEmojis = emojis.map((dto) => dto.toEntity()).toList();
+    final highLevelEmojis = emojis
+        .map((dto) => dto.toEntity())
+        .nonNulls
+        .toList();
 
     print('Generating Dart code...');
     final dartCode = _generateDartCode(highLevelEmojis);
